@@ -1,0 +1,32 @@
+
+name: YouTube Extraction Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install yt-dlp and Deno
+        run: |
+          python -m pip install -U "yt-dlp[default]"
+          curl -fsSL https://deno.land/install.sh | sh
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+
+      - name: Test Mauritania channels
+        run: |
+          echo "Testing Mauritania 1..."
+          yt-dlp --no-warnings -f 93 -g "https://www.youtube.com/watch?v=Vc2H-k-ZThc"
+
+          echo "Testing El Mahdara..."
+          yt-dlp --no-warnings -f 93 -g "https://www.youtube.com/watch?v=VsPNsxnSFFM"
